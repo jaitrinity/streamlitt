@@ -54,17 +54,17 @@ with st.sidebar:
             add_log("ERROR", f"Ping failed: {e}")
             st.error(f"Ping failed: {e}")
 
-    st.markdown("---")
-    st.markdown("**Tips**")
-    st.markdown(
-        "- Make sure FastAPI server is running (`uvicorn main:app --reload`) and reachable.\n"
-        "- Commands are natural language (e.g. `Create db user alice pass 1234`).\n"
-        "- For file copy tasks, supply **absolute server paths** (the agent runs on the server)."
-    )
-    st.markdown("---")
-    if st.button("Clear Logs"):
-        st.session_state.logs = []
-        st.success("Logs cleared")
+    # st.markdown("---")
+    # st.markdown("**Tips**")
+    # st.markdown(
+    #     "- Make sure FastAPI server is running (`uvicorn main:app --reload`) and reachable.\n"
+    #     "- Commands are natural language (e.g. `Create db user alice pass 1234`).\n"
+    #     "- For file copy tasks, supply **absolute server paths** (the agent runs on the server)."
+    # )
+    # st.markdown("---")
+    # if st.button("Clear Logs"):
+    #     st.session_state.logs = []
+    #     st.success("Logs cleared")
 
 # Main UI layout
 col1, col2 = st.columns([2, 1])
@@ -127,30 +127,30 @@ with col2:
     else:
         st.info("No logs yet.")
 
-    st.markdown("---")
-    st.subheader("Quick Manual Tools")
-    st.markdown("These helpers will craft the command for you (and let you edit it).")
-    db_src = st.text_input("Source DB (for copy)", value="", key="db_src")
-    db_target = st.text_input("Target DB (for copy)", value="", key="db_target")
-    db_user_field = st.text_input("DB Username", value="", key="db_user_field")
-    db_pass_field = st.text_input("DB Password", value="", key="db_pass_field")
-    folder_path = st.text_input("Folder path", value="", key="folder_path")
-    folder_perm = st.text_input("Folder permission (octal, e.g. 0o755)", value="0o755", key="folder_perm")
-    src_file = st.text_input("Source file path", value="", key="src_file")
-    dest_file = st.text_input("Destination file path", value="", key="dest_file")
+    # st.markdown("---")
+    # st.subheader("Quick Manual Tools")
+    # st.markdown("These helpers will craft the command for you (and let you edit it).")
+    # db_src = st.text_input("Source DB (for copy)", value="", key="db_src")
+    # db_target = st.text_input("Target DB (for copy)", value="", key="db_target")
+    # db_user_field = st.text_input("DB Username", value="", key="db_user_field")
+    # db_pass_field = st.text_input("DB Password", value="", key="db_pass_field")
+    # folder_path = st.text_input("Folder path", value="", key="folder_path")
+    # folder_perm = st.text_input("Folder permission (octal, e.g. 0o755)", value="0o755", key="folder_perm")
+    # src_file = st.text_input("Source file path", value="", key="src_file")
+    # dest_file = st.text_input("Destination file path", value="", key="dest_file")
 
-    if st.button("Build copy-database command"):
-        st.session_state.message_area = f"Copy database '{db_src}' to '{db_target}' using user {db_user_field} and password {db_pass_field}."
-    if st.button("Build create-db-user command"):
-        st.session_state.message_area = f"Create a database user '{db_user_field}' with password '{db_pass_field}'."
-    if st.button("Build grant-permission command"):
-        st.session_state.message_area = f"Give all privileges on database '{db_target}' to user '{db_user_field}'."
-    if st.button("Build create-folder command"):
-        st.session_state.message_area = f"Create a folder at {folder_path}"
-    if st.button("Build set-folder-perm command"):
-        st.session_state.message_area = f"Set permissions {folder_perm} on folder {folder_path}"
-    if st.button("Build copy-file command"):
-        st.session_state.message_area = f"Copy file from {src_file} to {dest_file}"
+    # if st.button("Build copy-database command"):
+    #     st.session_state.message_area = f"Copy database '{db_src}' to '{db_target}' using user {db_user_field} and password {db_pass_field}."
+    # if st.button("Build create-db-user command"):
+    #     st.session_state.message_area = f"Create a database user '{db_user_field}' with password '{db_pass_field}'."
+    # if st.button("Build grant-permission command"):
+    #     st.session_state.message_area = f"Give all privileges on database '{db_target}' to user '{db_user_field}'."
+    # if st.button("Build create-folder command"):
+    #     st.session_state.message_area = f"Create a folder at {folder_path}"
+    # if st.button("Build set-folder-perm command"):
+    #     st.session_state.message_area = f"Set permissions {folder_perm} on folder {folder_path}"
+    # if st.button("Build copy-file command"):
+    #     st.session_state.message_area = f"Copy file from {src_file} to {dest_file}"
 
 st.markdown("---")
 st.caption("Dashboard connects to server-side AI Agent. The agent performs the actions on the server — make sure you understand the security implications of allowing remote commands.")
